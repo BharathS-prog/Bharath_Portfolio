@@ -3,12 +3,11 @@ import { ArrowUp, Mail, MessageSquare } from 'lucide-react';
 import { GithubIcon, LinkedinIcon } from './Icons';
 import { profileInfo } from '../data';
 
+const ROLE_BADGE = 'Founder @ Vyraxon • AI & DS';
+
 export const Footer: React.FC = () => {
   const scrollToTop = () => {
-    window.scrollTo({
-      top: 0,
-      behavior: 'smooth',
-    });
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   const navLinks = [
@@ -16,9 +15,9 @@ export const Footer: React.FC = () => {
     { id: 'about', label: 'About' },
     { id: 'projects', label: 'Projects' },
     { id: 'skills', label: 'Skills' },
-    { id: 'entrepreneurship', label: 'Entrepreneurship' },
+    { id: 'entrepreneurship', label: 'Vyraxon' },
     { id: 'journey', label: 'Journey' },
-    { id: 'career', label: 'Career' },
+    { id: 'career', label: 'Industry' },
     { id: 'contact', label: 'Contact' },
   ];
 
@@ -27,10 +26,7 @@ export const Footer: React.FC = () => {
     if (el) {
       const offset = 80;
       const elementPosition = el.getBoundingClientRect().top + window.pageYOffset;
-      window.scrollTo({
-        top: elementPosition - offset,
-        behavior: 'smooth',
-      });
+      window.scrollTo({ top: elementPosition - offset, behavior: 'smooth' });
     }
   };
 
@@ -44,15 +40,19 @@ export const Footer: React.FC = () => {
     >
       <div className="container">
         {/* Main Footer Headline & Subhead */}
-        <div className="row g-4 justify-content-between align-items-start pb-5 border-bottom" style={{ borderColor: 'var(--border-subtle) !important' }}>
-          <div className="col-lg-6">
-            <span className="section-label mb-2">// Connect &amp; Collaborate</span>
-            <h3 className="h3 fw-bold mb-3" style={{ color: 'var(--text-primary)' }}>
-              Building What's Next, One Idea at a Time.
-            </h3>
-            <p className="small mb-0" style={{ maxWidth: '520px', lineHeight: '1.7', color: 'var(--text-secondary)' }}>
-              I'm learning, building, and exploring opportunities at the intersection of AI and entrepreneurship. If you have an idea, advice, or an opportunity worth discussing, I'd love to connect.
+        <div
+          className="row g-4 justify-content-between align-items-start pb-4 mb-4 border-bottom"
+          style={{ borderColor: 'var(--border-subtle) !important' }}
+        >
+          <div className="col-lg-6" style={{ minWidth: 0 }}>
+            <span className="section-label mb-2">// Vyraxon</span>
+            <h3 className="h3 fw-bold mb-2 text-heading">Building Production AI Systems &amp; Autonomous Software.</h3>
+            <p className="small mb-3 text-body" style={{ maxWidth: '520px', lineHeight: '1.7' }}>
+              Vyraxon partners with businesses on B2B AI automation, custom SaaS development, enterprise
+              collaborations, and applied R&amp;D. If you have a product to build or a partnership to explore, let's
+              talk.
             </p>
+            <span className="navbar-badge">{ROLE_BADGE}</span>
           </div>
 
           <div className="col-lg-5 d-flex flex-column align-items-lg-end">
@@ -61,8 +61,7 @@ export const Footer: React.FC = () => {
                 href={profileInfo.linkedInUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn-futuristic btn-futuristic-secondary p-2 rounded-circle"
-                style={{ width: '42px', height: '42px' }}
+                className="btn-futuristic btn-futuristic-secondary icon-btn rounded-circle"
                 title="LinkedIn"
                 aria-label="LinkedIn Profile"
               >
@@ -73,8 +72,7 @@ export const Footer: React.FC = () => {
                 href={profileInfo.githubUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn-futuristic btn-futuristic-secondary p-2 rounded-circle"
-                style={{ width: '42px', height: '42px' }}
+                className="btn-futuristic btn-futuristic-secondary icon-btn rounded-circle"
                 title="GitHub"
                 aria-label="GitHub Profile"
               >
@@ -83,8 +81,7 @@ export const Footer: React.FC = () => {
 
               <a
                 href={`mailto:${profileInfo.email}`}
-                className="btn-futuristic btn-futuristic-secondary p-2 rounded-circle"
-                style={{ width: '42px', height: '42px' }}
+                className="btn-futuristic btn-futuristic-secondary icon-btn rounded-circle"
                 title="Email"
                 aria-label="Email Bharath"
               >
@@ -95,8 +92,7 @@ export const Footer: React.FC = () => {
                 href={profileInfo.whatsAppUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn-futuristic btn-futuristic-secondary p-2 rounded-circle"
-                style={{ width: '42px', height: '42px' }}
+                className="btn-futuristic btn-futuristic-secondary icon-btn rounded-circle"
                 title="WhatsApp"
                 aria-label="Chat on WhatsApp"
               >
@@ -106,8 +102,7 @@ export const Footer: React.FC = () => {
               <button
                 type="button"
                 onClick={scrollToTop}
-                className="btn-futuristic btn-futuristic-primary p-2 rounded-circle ms-2"
-                style={{ width: '42px', height: '42px' }}
+                className="btn-futuristic btn-futuristic-primary icon-btn rounded-circle ms-1"
                 title="Back to Top"
                 aria-label="Back to top"
               >
@@ -121,12 +116,8 @@ export const Footer: React.FC = () => {
                   key={link.id}
                   type="button"
                   onClick={() => handleNavClick(link.id)}
-                  className="btn btn-link p-0 text-decoration-none small"
-                  style={{
-                    color: '#cbd5e1',
-                    fontSize: '0.84rem',
-                    margin: '0 8px',
-                  }}
+                  className="btn btn-link p-0 text-decoration-none small text-body"
+                  style={{ fontSize: '0.84rem', minHeight: '44px' }}
                 >
                   {link.label}
                 </button>
@@ -135,14 +126,14 @@ export const Footer: React.FC = () => {
           </div>
         </div>
 
-        {/* Bottom Bar: Copyright & Transparency */}
-        <div className="d-flex flex-column flex-md-row align-items-center justify-content-between gap-3 pt-4">
-          <div className="small font-monospace" style={{ color: '#cbd5e1', fontSize: '0.82rem' }}>
-            &copy; {new Date().getFullYear()} {profileInfo.name} &bull; AI Engineer in Progress &amp; Emerging Entrepreneur
+        {/* Bottom Bar */}
+        <div className="d-flex flex-column flex-md-row align-items-center justify-content-between gap-2 text-center text-md-start">
+          <div className="small font-monospace text-body" style={{ fontSize: '0.8rem' }}>
+            &copy; 2026 Bharath S &bull; Founder @ Vyraxon
           </div>
 
-          <div className="small font-monospace d-flex align-items-center gap-1" style={{ color: '#cbd5e1', fontSize: '0.82rem' }}>
-            <span>Crafted with React 19, TypeScript &amp; Framer Motion</span>
+          <div className="small font-monospace text-body" style={{ fontSize: '0.8rem' }}>
+            React 19, TypeScript &amp; Framer Motion
           </div>
         </div>
       </div>

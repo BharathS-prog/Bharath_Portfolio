@@ -66,15 +66,9 @@ export const Skills: React.FC = () => {
                 key={status}
                 type="button"
                 onClick={() => setActiveStatusFilter(status)}
-                className={`btn btn-sm ${
+                className={`btn filter-pill ${
                   activeStatusFilter === status ? 'btn-futuristic-primary' : 'btn-futuristic-secondary'
                 }`}
-                style={{
-                  padding: '6px 14px',
-                  fontSize: '0.8rem',
-                  borderRadius: '100px',
-                  fontWeight: 600,
-                }}
               >
                 {status}
               </button>
@@ -108,17 +102,17 @@ export const Skills: React.FC = () => {
                       style={{
                         width: '42px',
                         height: '42px',
-                        background: 'rgba(255, 255, 255, 0.04)',
+                        background: 'var(--bg-inset)',
                         border: '1px solid var(--border-subtle)',
                       }}
                     >
                       {getCategoryIcon(group.category)}
                     </div>
                     <div>
-                      <h3 className="h5 fw-bold m-0" style={{ color: '#ffffff' }}>
+                      <h3 className="h5 fw-bold m-0 text-heading">
                         {group.category}
                       </h3>
-                      <p className="small m-0" style={{ color: '#e2e8f0', fontSize: '0.88rem' }}>
+                      <p className="small m-0 text-body" style={{ fontSize: '0.88rem' }}>
                         {group.description}
                       </p>
                     </div>
@@ -133,17 +127,17 @@ export const Skills: React.FC = () => {
                           key={skill.name}
                           className="p-3 rounded-3 d-flex flex-column flex-sm-row align-items-sm-center justify-content-between gap-2"
                           style={{
-                            background: 'rgba(255, 255, 255, 0.03)',
+                            background: 'var(--bg-inset)',
                             border: '1px solid var(--border-subtle)',
                             transition: 'all 0.2s ease',
                           }}
                         >
                           <div>
-                            <span className="fw-semibold" style={{ color: '#ffffff', fontSize: '0.94rem' }}>
+                            <span className="fw-semibold text-heading" style={{ fontSize: '0.94rem' }}>
                               {skill.name}
                             </span>
                             {skill.note && (
-                              <div className="small mt-1" style={{ fontSize: '0.84rem', color: '#cbd5e1' }}>
+                              <div className="small mt-1 text-body" style={{ fontSize: '0.84rem' }}>
                                 {skill.note}
                               </div>
                             )}

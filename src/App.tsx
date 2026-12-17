@@ -10,10 +10,13 @@ import { CareerReadiness } from './components/CareerReadiness';
 import { Contact } from './components/Contact';
 import { Footer } from './components/Footer';
 import { WhatsAppButton } from './components/WhatsAppButton';
-import { FuturisticBackground3D } from './components/FuturisticBackground3D';
+import { AmbientBackground } from './components/AmbientBackground';
+import { NeuralBackground } from './components/NeuralBackground';
+import { AIChatbot } from './components/AIChatbot';
+import { contactReasons } from './data';
 
 const App: React.FC = () => {
-  const [contactReason, setContactReason] = useState<string>('Startup Mentorship');
+  const [contactReason, setContactReason] = useState<string>(contactReasons[0]);
 
   const handleSelectContactReason = (reason: string) => {
     setContactReason(reason);
@@ -21,44 +24,50 @@ const App: React.FC = () => {
 
   return (
     <div className="app-container position-relative">
-      {/* 3D Motion Animated Futuristic AI Background */}
-      <FuturisticBackground3D />
+      {/* Lightweight CSS ambient glow (no WebGL) */}
+      <AmbientBackground />
+
+      {/* Interactive 3D-perspective neural network canvas */}
+      <NeuralBackground />
 
       {/* Top Sticky Navigation */}
       <Navbar onSelectContactReason={handleSelectContactReason} />
 
       {/* Main Content Sections */}
       <main id="main-content" style={{ position: 'relative', zIndex: 1 }}>
-        {/* Section 0: Hero & Personal Identity */}
-        <Hero />
+        {/* Section 0: Hero */}
+        <Hero onPartner={() => handleSelectContactReason(contactReasons[1])} />
 
         {/* Section 1: About Me & Direction */}
         <About />
 
-        {/* Section 2: Projects & Engineering Builds */}
+        {/* Section 2: Featured Projects */}
         <Projects />
 
-        {/* Section 3: Technical Skills & Competencies */}
+        {/* Section 3: Technical Skills */}
         <Skills />
 
-        {/* Section 4: Entrepreneurship & Guidance */}
+        {/* Section 4: Vyraxon Ventures & Strategic Partnerships */}
         <Entrepreneurship onSelectAction={handleSelectContactReason} />
 
-        {/* Section 5: Learning Journey & Roadmap */}
+        {/* Section 5: Roadmap & Journey */}
         <Journey />
 
-        {/* Section 6: Career & Recruiter Readiness */}
+        {/* Section 6: Industry Focus & Verified Proof */}
         <CareerReadiness />
 
-        {/* Section 7: Contact & Startup Idea Submission */}
+        {/* Section 7: Contact */}
         <Contact initialReason={contactReason} />
       </main>
 
-      {/* Premium Footer */}
+      {/* Footer */}
       <Footer />
 
-      {/* Floating Action Buttons */}
+      {/* Floating WhatsApp Action */}
       <WhatsAppButton />
+
+      {/* Floating Vyraxon AI Chatbot (bottom-left) */}
+      <AIChatbot />
     </div>
   );
 };
