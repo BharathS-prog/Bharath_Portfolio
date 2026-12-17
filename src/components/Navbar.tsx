@@ -13,9 +13,9 @@ const NAV_LINKS = [
   { id: 'about', label: 'About' },
   { id: 'projects', label: 'Projects' },
   { id: 'skills', label: 'Skills' },
-  { id: 'entrepreneurship', label: 'Entrepreneurship' },
+  { id: 'entrepreneurship', label: 'Vyraxon' },
   { id: 'journey', label: 'Journey' },
-  { id: 'career', label: 'Career' },
+  { id: 'career', label: 'Industry' },
   { id: 'contact', label: 'Contact' },
 ];
 
@@ -49,22 +49,19 @@ export const Navbar: React.FC<NavbarProps> = () => {
     setIsOpen(false);
     const element = document.getElementById(id);
     if (element) {
-      const offset = 110;
+      const offset = 96;
       const elementPosition = element.getBoundingClientRect().top + window.pageYOffset;
-      window.scrollTo({
-        top: elementPosition - offset,
-        behavior: 'smooth',
-      });
+      window.scrollTo({ top: elementPosition - offset, behavior: 'smooth' });
       setActiveSection(id);
     }
   };
 
   return (
     <nav className={`navbar navbar-expand-xl fixed-top navbar-custom ${isScrolled ? 'scrolled' : ''}`}>
-      <div className="container">
+      <div className="container site-container">
         {/* Brand */}
-        <a 
-          className="navbar-brand d-flex align-items-center gap-2" 
+        <a
+          className="navbar-brand d-flex align-items-center gap-2 m-0 pe-2"
           href="#home"
           onClick={(e) => {
             e.preventDefault();
@@ -72,30 +69,14 @@ export const Navbar: React.FC<NavbarProps> = () => {
           }}
           aria-label={`${profileInfo.name} - Home`}
         >
-          <img 
-            src={profileImg} 
-            alt="Bharath portrait icon" 
-            style={{
-              width: '36px',
-              height: '36px',
-              borderRadius: '50%',
-              objectFit: 'cover',
-              border: '2px solid var(--accent-cyan)'
-            }} 
+          <img
+            src={profileImg}
+            alt="Bharath S portrait"
+            className="navbar-avatar"
           />
-          <span className="navbar-brand-text">{profileInfo.name}</span>
-          <span 
-            className="d-none d-md-inline-block font-monospace ms-1"
-            style={{ 
-              fontSize: '0.72rem', 
-              color: 'var(--accent-cyan)', 
-              background: 'rgba(6, 182, 212, 0.1)', 
-              padding: '2px 8px', 
-              borderRadius: '100px',
-              border: '1px solid rgba(6, 182, 212, 0.25)' 
-            }}
-          >
-            AI &amp; Founder-in-Progress
+          <span className="navbar-brand-text text-nowrap">{profileInfo.name}</span>
+          <span className="navbar-role-pill d-none d-md-inline-flex">
+            {profileInfo.role}
           </span>
         </a>
 
@@ -103,19 +84,22 @@ export const Navbar: React.FC<NavbarProps> = () => {
         <div className="d-flex align-items-center d-xl-none gap-2">
           <ThemeToggle />
           <button
-            className="btn btn-futuristic-secondary p-2"
+            className="icon-btn"
             type="button"
             onClick={() => setIsOpen(!isOpen)}
             aria-expanded={isOpen}
             aria-label="Toggle navigation menu"
-            style={{ width: '42px', height: '42px', padding: '0 !important' }}
           >
             {isOpen ? <X size={20} /> : <Menu size={20} />}
           </button>
         </div>
 
         {/* Navigation Items */}
-        <div className={`collapse navbar-collapse ${isOpen ? 'show mt-3 mt-xl-0 p-3 p-xl-0 rounded-4' : ''}`} style={isOpen ? { background: 'var(--bg-card)', border: '1px solid var(--border-medium)' } : {}} id="navbarNav">
+        <div
+          className={`collapse navbar-collapse ${isOpen ? 'show mt-3 mt-xl-0 p-3 rounded-4' : ''}`}
+          style={isOpen ? { background: 'var(--bg-card)', border: '1px solid var(--border-subtle)' } : {}}
+          id="navbarNav"
+        >
           <ul className="navbar-nav ms-auto align-items-xl-center gap-1">
             {NAV_LINKS.map((link) => (
               <li key={link.id} className="nav-item">
@@ -132,23 +116,20 @@ export const Navbar: React.FC<NavbarProps> = () => {
               </li>
             ))}
 
-            {/* Quick Action Button for Collaborations */}
             <li className="nav-item ms-xl-2 mt-2 mt-xl-0">
               <a
-                href="#entrepreneurship"
+                href="#contact"
                 onClick={(e) => {
                   e.preventDefault();
-                  handleLinkClick('entrepreneurship');
+                  handleLinkClick('contact');
                 }}
-                className="btn-futuristic btn-futuristic-primary"
-                style={{ padding: '8px 16px', fontSize: '0.84rem' }}
+                className="btn-futuristic btn-futuristic-primary nav-cta"
               >
-                <span>Collaborate</span>
+                <span>Partner With Vyraxon</span>
                 <ArrowUpRight size={14} />
               </a>
             </li>
 
-            {/* Desktop Theme Toggle */}
             <li className="nav-item d-none d-xl-block ms-2">
               <ThemeToggle />
             </li>

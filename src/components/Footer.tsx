@@ -5,10 +5,7 @@ import { profileInfo } from '../data';
 
 export const Footer: React.FC = () => {
   const scrollToTop = () => {
-    window.scrollTo({
-      top: 0,
-      behavior: 'smooth',
-    });
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   const navLinks = [
@@ -16,9 +13,9 @@ export const Footer: React.FC = () => {
     { id: 'about', label: 'About' },
     { id: 'projects', label: 'Projects' },
     { id: 'skills', label: 'Skills' },
-    { id: 'entrepreneurship', label: 'Entrepreneurship' },
+    { id: 'entrepreneurship', label: 'Vyraxon' },
     { id: 'journey', label: 'Journey' },
-    { id: 'career', label: 'Career' },
+    { id: 'career', label: 'Industry' },
     { id: 'contact', label: 'Contact' },
   ];
 
@@ -27,87 +24,58 @@ export const Footer: React.FC = () => {
     if (el) {
       const offset = 80;
       const elementPosition = el.getBoundingClientRect().top + window.pageYOffset;
-      window.scrollTo({
-        top: elementPosition - offset,
-        behavior: 'smooth',
-      });
+      window.scrollTo({ top: elementPosition - offset, behavior: 'smooth' });
     }
   };
 
+  const socialLinks = [
+    { href: profileInfo.linkedInUrl, title: 'LinkedIn', label: 'LinkedIn Profile', icon: <LinkedinIcon size={18} />, external: true },
+    { href: profileInfo.githubUrl, title: 'GitHub', label: 'GitHub Profile', icon: <GithubIcon size={18} />, external: true },
+    { href: `mailto:${profileInfo.email}`, title: 'Email', label: 'Email Bharath', icon: <Mail size={18} />, external: false },
+    { href: profileInfo.whatsAppUrl, title: 'WhatsApp', label: 'Chat on WhatsApp', icon: <MessageSquare size={18} />, external: true },
+  ];
+
   return (
-    <footer
-      className="position-relative pt-5 pb-4"
-      style={{
-        background: 'var(--bg-secondary)',
-        borderTop: '1px solid var(--border-subtle)',
-      }}
-    >
-      <div className="container">
-        {/* Main Footer Headline & Subhead */}
-        <div className="row g-4 justify-content-between align-items-start pb-5 border-bottom" style={{ borderColor: 'var(--border-subtle) !important' }}>
-          <div className="col-lg-6">
-            <span className="section-label mb-2">// Connect &amp; Collaborate</span>
-            <h3 className="h3 fw-bold mb-3" style={{ color: 'var(--text-primary)' }}>
-              Building What's Next, One Idea at a Time.
-            </h3>
-            <p className="small mb-0" style={{ maxWidth: '520px', lineHeight: '1.7', color: 'var(--text-secondary)' }}>
-              I'm learning, building, and exploring opportunities at the intersection of AI and entrepreneurship. If you have an idea, advice, or an opportunity worth discussing, I'd love to connect.
+    <footer className="position-relative pt-5 pb-4 footer-custom">
+      <div className="container site-container">
+        <div className="row g-4 justify-content-between align-items-start pb-4 pb-lg-5 border-bottom" style={{ borderColor: 'var(--border-subtle) !important' }}>
+          <div className="col-12 col-lg-6">
+            <span className="section-label mb-2">// Vyraxon</span>
+            <div className="d-flex flex-wrap align-items-center gap-2 mb-3">
+              <h3 className="h3 fw-bold m-0" style={{ color: 'var(--text-primary)' }}>
+                Building Production AI for Real Operations.
+              </h3>
+            </div>
+            <p className="small mb-0" style={{ maxWidth: '540px', lineHeight: '1.7', color: 'var(--text-secondary)' }}>
+              I'm Bharath S, Founder &amp; CEO of Vyraxon — an AI &amp; SaaS company building production AI systems,
+              computer vision pipelines, and enterprise software. Open to B2B engagements, enterprise collaborations,
+              and investment conversations.
             </p>
+            <span className="navbar-role-pill footer-role-pill mt-3">
+              Founder @ Vyraxon • AI &amp; DS
+            </span>
           </div>
 
-          <div className="col-lg-5 d-flex flex-column align-items-lg-end">
-            <div className="d-flex align-items-center gap-2 mb-3">
-              <a
-                href={profileInfo.linkedInUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn-futuristic btn-futuristic-secondary p-2 rounded-circle"
-                style={{ width: '42px', height: '42px' }}
-                title="LinkedIn"
-                aria-label="LinkedIn Profile"
-              >
-                <LinkedinIcon size={18} />
-              </a>
-
-              <a
-                href={profileInfo.githubUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn-futuristic btn-futuristic-secondary p-2 rounded-circle"
-                style={{ width: '42px', height: '42px' }}
-                title="GitHub"
-                aria-label="GitHub Profile"
-              >
-                <GithubIcon size={18} />
-              </a>
-
-              <a
-                href={`mailto:${profileInfo.email}`}
-                className="btn-futuristic btn-futuristic-secondary p-2 rounded-circle"
-                style={{ width: '42px', height: '42px' }}
-                title="Email"
-                aria-label="Email Bharath"
-              >
-                <Mail size={18} />
-              </a>
-
-              <a
-                href={profileInfo.whatsAppUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn-futuristic btn-futuristic-secondary p-2 rounded-circle"
-                style={{ width: '42px', height: '42px' }}
-                title="WhatsApp"
-                aria-label="Chat on WhatsApp"
-              >
-                <MessageSquare size={18} />
-              </a>
+          <div className="col-12 col-lg-5 d-flex flex-column align-items-lg-end">
+            <div className="d-flex flex-wrap align-items-center gap-2 mb-3">
+              {socialLinks.map((social) => (
+                <a
+                  key={social.title}
+                  href={social.href}
+                  {...(social.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+                  className="icon-btn"
+                  title={social.title}
+                  aria-label={social.label}
+                >
+                  {social.icon}
+                </a>
+              ))}
 
               <button
                 type="button"
                 onClick={scrollToTop}
-                className="btn-futuristic btn-futuristic-primary p-2 rounded-circle ms-2"
-                style={{ width: '42px', height: '42px' }}
+                className="btn-futuristic btn-futuristic-primary p-0 rounded-circle"
+                style={{ width: '44px', height: '44px' }}
                 title="Back to Top"
                 aria-label="Back to top"
               >
@@ -121,12 +89,7 @@ export const Footer: React.FC = () => {
                   key={link.id}
                   type="button"
                   onClick={() => handleNavClick(link.id)}
-                  className="btn btn-link p-0 text-decoration-none small"
-                  style={{
-                    color: '#cbd5e1',
-                    fontSize: '0.84rem',
-                    margin: '0 8px',
-                  }}
+                  className="footer-nav-link"
                 >
                   {link.label}
                 </button>
@@ -135,14 +98,13 @@ export const Footer: React.FC = () => {
           </div>
         </div>
 
-        {/* Bottom Bar: Copyright & Transparency */}
-        <div className="d-flex flex-column flex-md-row align-items-center justify-content-between gap-3 pt-4">
-          <div className="small font-monospace" style={{ color: '#cbd5e1', fontSize: '0.82rem' }}>
-            &copy; {new Date().getFullYear()} {profileInfo.name} &bull; AI Engineer in Progress &amp; Emerging Entrepreneur
+        <div className="d-flex flex-column flex-md-row align-items-center justify-content-between gap-2 gap-md-3 pt-4">
+          <div className="small font-monospace text-center text-md-start" style={{ color: 'var(--text-secondary)', fontSize: '0.82rem' }}>
+            &copy; 2026 Bharath S &bull; Founder @ Vyraxon
           </div>
 
-          <div className="small font-monospace d-flex align-items-center gap-1" style={{ color: '#cbd5e1', fontSize: '0.82rem' }}>
-            <span>Crafted with React 19, TypeScript &amp; Framer Motion</span>
+          <div className="small font-monospace text-center text-md-end" style={{ color: 'var(--text-secondary)', fontSize: '0.82rem' }}>
+            Crafted with React 19, TypeScript &amp; Tailwind-grade UI
           </div>
         </div>
       </div>

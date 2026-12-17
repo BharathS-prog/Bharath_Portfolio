@@ -10,54 +10,40 @@ import { CareerReadiness } from './components/CareerReadiness';
 import { Contact } from './components/Contact';
 import { Footer } from './components/Footer';
 import { WhatsAppButton } from './components/WhatsAppButton';
-import { FuturisticBackground3D } from './components/FuturisticBackground3D';
+import { DEFAULT_CONTACT_REASON } from './data';
 
 const App: React.FC = () => {
-  const [contactReason, setContactReason] = useState<string>('Startup Mentorship');
+  const [contactReason, setContactReason] = useState<string>(DEFAULT_CONTACT_REASON);
 
   const handleSelectContactReason = (reason: string) => {
     setContactReason(reason);
   };
 
   return (
-    <div className="app-container position-relative">
-      {/* 3D Motion Animated Futuristic AI Background */}
-      <FuturisticBackground3D />
+    <div className="app-container">
+      {/* Lightweight ambient glow background (CSS only, no WebGL) */}
+      <div className="ambient-bg" aria-hidden="true">
+        <div className="ambient-glow ambient-glow-top" />
+        <div className="ambient-glow ambient-glow-side" />
+        <div className="ambient-grid" />
+      </div>
 
       {/* Top Sticky Navigation */}
       <Navbar onSelectContactReason={handleSelectContactReason} />
 
       {/* Main Content Sections */}
-      <main id="main-content" style={{ position: 'relative', zIndex: 1 }}>
-        {/* Section 0: Hero & Personal Identity */}
+      <main id="main-content">
         <Hero />
-
-        {/* Section 1: About Me & Direction */}
         <About />
-
-        {/* Section 2: Projects & Engineering Builds */}
         <Projects />
-
-        {/* Section 3: Technical Skills & Competencies */}
         <Skills />
-
-        {/* Section 4: Entrepreneurship & Guidance */}
         <Entrepreneurship onSelectAction={handleSelectContactReason} />
-
-        {/* Section 5: Learning Journey & Roadmap */}
         <Journey />
-
-        {/* Section 6: Career & Recruiter Readiness */}
         <CareerReadiness />
-
-        {/* Section 7: Contact & Startup Idea Submission */}
         <Contact initialReason={contactReason} />
       </main>
 
-      {/* Premium Footer */}
       <Footer />
-
-      {/* Floating Action Buttons */}
       <WhatsAppButton />
     </div>
   );

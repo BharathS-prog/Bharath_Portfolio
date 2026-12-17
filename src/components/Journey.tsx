@@ -17,13 +17,12 @@ export const Journey: React.FC = () => {
 
   return (
     <section id="journey" className="position-relative">
-      <div className="container">
-        {/* Section Header */}
-        <div className="section-heading-wrapper text-center text-md-start">
+      <div className="container site-container">
+        <div className="section-heading-wrapper">
           <span className="section-label">// 05 &bull; Trajectory &amp; Evolution</span>
-          <h2 className="section-heading">Learning Roadmap &amp; Journey</h2>
+          <h2 className="section-heading">Vyraxon Roadmap &amp; Journey</h2>
           <p className="section-subheading">
-            A transparent view of where I am currently focused, where I am heading next, and my long-term aspirations as an AI engineer and founder.
+            Where Vyraxon is focused now, the ventures we are scaling next, and the long-term company we are building.
           </p>
         </div>
 

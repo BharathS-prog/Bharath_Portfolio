@@ -1,7 +1,7 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { Lightbulb, Compass, Users, Sparkles, ArrowRight, MessageCircle, CheckCircle } from 'lucide-react';
-import { entrepreneurshipCards, mentorshipTopics } from '../data';
+import { Cpu, Layers, Building2, Handshake, ArrowRight, MessageCircle, CheckCircle } from 'lucide-react';
+import { ventureCards, partnershipTopics } from '../data';
 
 interface EntrepreneurshipProps {
   onSelectAction?: (actionCategory: string) => void;
@@ -10,14 +10,14 @@ interface EntrepreneurshipProps {
 export const Entrepreneurship: React.FC<EntrepreneurshipProps> = ({ onSelectAction }) => {
   const getCardIcon = (iconName: string) => {
     switch (iconName) {
-      case 'Lightbulb':
-        return <Lightbulb size={24} style={{ color: 'var(--accent-amber)' }} />;
-      case 'Compass':
-        return <Compass size={24} style={{ color: 'var(--accent-cyan)' }} />;
-      case 'Users':
-        return <Users size={24} style={{ color: 'var(--accent-blue)' }} />;
+      case 'Cpu':
+        return <Cpu size={24} style={{ color: 'var(--accent-cyan-bright)' }} />;
+      case 'Layers':
+        return <Layers size={24} style={{ color: 'var(--accent-blue)' }} />;
+      case 'Building2':
+        return <Building2 size={24} style={{ color: 'var(--accent-violet)' }} />;
       default:
-        return <Sparkles size={24} style={{ color: 'var(--accent-violet)' }} />;
+        return <Handshake size={24} style={{ color: 'var(--accent-emerald)' }} />;
     }
   };
 
@@ -29,87 +29,71 @@ export const Entrepreneurship: React.FC<EntrepreneurshipProps> = ({ onSelectActi
     if (element) {
       const offset = 80;
       const elementPosition = element.getBoundingClientRect().top + window.pageYOffset;
-      window.scrollTo({
-        top: elementPosition - offset,
-        behavior: 'smooth',
-      });
+      window.scrollTo({ top: elementPosition - offset, behavior: 'smooth' });
     }
   };
 
   return (
     <section id="entrepreneurship" className="position-relative">
-      <div className="container">
-        {/* Section Header */}
-        <div className="section-heading-wrapper text-center text-md-start">
-          <span className="section-label">// 04 &bull; Entrepreneurial Journey</span>
-          <h2 className="section-heading">From Building Projects to Building Businesses</h2>
+      <div className="container site-container">
+        <div className="section-heading-wrapper">
+          <span className="section-label">// 04 &bull; Vyraxon</span>
+          <h2 className="section-heading">Vyraxon Ventures &amp; Strategic Partnerships</h2>
           <p className="section-subheading">
-            I'm at the beginning of my entrepreneurial journey, exploring how AI and software can become useful products and sustainable business opportunities.
+            Vyraxon is an AI &amp; SaaS company building production systems for businesses. Open for B2B AI automation, custom SaaS development, enterprise collaborations, and R&amp;D partnerships.
           </p>
         </div>
 
-        {/* Framing Philosophy Narrative */}
+        {/* Founder Narrative */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-60px" }}
+          viewport={{ once: true, margin: '-60px' }}
           transition={{ duration: 0.6 }}
-          className="card-futuristic p-4 p-md-5 mb-5"
-          style={{
-            background: 'linear-gradient(135deg, rgba(12, 18, 34, 0.85) 0%, rgba(18, 28, 54, 0.6) 100%)',
-          }}
+          className="card-futuristic p-4 p-md-5 mb-4 mb-lg-5"
         >
           <div className="row g-4 align-items-center">
-            <div className="col-lg-8">
-              <p className="lead fw-normal mb-3" style={{ color: 'var(--text-primary)', fontSize: '1.18rem', lineHeight: '1.75' }}>
-                "I'm learning how to identify real customer problems, validate ideas, build prototypes, and turn promising concepts into practical solutions.
+            <div className="col-12 col-lg-8">
+              <p className="lead fw-semibold mb-3" style={{ color: 'var(--text-primary)', fontSize: 'clamp(1.05rem, 2vw, 1.2rem)', lineHeight: '1.7' }}>
+                "I founded Vyraxon to turn applied AI research into software that businesses can deploy, measure, and rely on every day."
               </p>
-              <p className="m-0" style={{ fontSize: '1.05rem', lineHeight: '1.7', color: 'var(--text-secondary)' }}>
-                I'm not claiming to have all the answers. I'm actively looking for opportunities to learn from people who have built businesses, solved difficult problems, and turned ideas into products."
+              <p className="m-0" style={{ fontSize: '1rem', lineHeight: '1.7', color: 'var(--text-secondary)' }}>
+                Every Vyraxon engagement starts with an operational bottleneck — manual supervision, slow hiring,
+                fuel losses, or fragmented workflows — and ends with a working product. We take on select B2B AI
+                automation and custom SaaS builds, and we partner with enterprises and R&amp;D teams on longer-term
+                initiatives.
               </p>
             </div>
-            <div className="col-lg-4 text-lg-end">
+            <div className="col-12 col-lg-4">
               <button
                 type="button"
-                onClick={() => handleActionClick('Startup Mentorship')}
-                className="btn-futuristic btn-futuristic-primary w-100 w-lg-auto"
+                onClick={() => handleActionClick('Build an AI / SaaS Product with Vyraxon')}
+                className="btn-futuristic btn-futuristic-primary w-100"
               >
-                <span>Help Me Build Something Meaningful</span>
+                <span>Start a Vyraxon Engagement</span>
                 <ArrowRight size={18} />
               </button>
             </div>
           </div>
         </motion.div>
 
-        {/* 4 Pillars Cards */}
-        <div className="row g-4 mb-5">
-          {entrepreneurshipCards.map((card, index) => (
-            <div key={card.id} className="col-md-6 col-lg-3">
+        {/* Venture Pillars */}
+        <div className="row g-4 mb-4 mb-lg-5">
+          {ventureCards.map((card, index) => (
+            <div key={card.id} className="col-12 col-sm-6 col-lg-3 d-flex">
               <motion.div
-                initial={{ opacity: 0, y: 24 }}
+                initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-60px" }}
-                transition={{ duration: 0.5, delay: index * 0.1 }}
-                className="card-futuristic p-4 d-flex flex-column justify-content-between h-100"
+                viewport={{ once: true, margin: '-60px' }}
+                transition={{ duration: 0.5, delay: index * 0.08 }}
+                className="card-futuristic p-4 d-flex flex-column justify-content-between w-100"
               >
                 <div>
-                  <div
-                    className="d-flex align-items-center justify-content-center rounded-3 mb-3"
-                    style={{
-                      width: '48px',
-                      height: '48px',
-                      background: 'rgba(255, 255, 255, 0.04)',
-                      border: '1px solid var(--border-subtle)',
-                    }}
-                  >
-                    {getCardIcon(card.icon)}
-                  </div>
+                  <div className="icon-tile mb-3">{getCardIcon(card.icon)}</div>
                   <h3 className="h6 fw-bold mb-2" style={{ color: 'var(--text-primary)', fontSize: '1.05rem' }}>
                     {card.title}
                   </h3>
-                  <p className="small mb-4" style={{ lineHeight: '1.6' }}>
-                    {card.summary}
-                  </p>
+                  <p className="small mb-4">{card.summary}</p>
                 </div>
 
                 <button
@@ -117,7 +101,7 @@ export const Entrepreneurship: React.FC<EntrepreneurshipProps> = ({ onSelectActi
                   onClick={() => handleActionClick(card.actionCategory)}
                   className="btn-futuristic btn-futuristic-ghost w-100 justify-content-between mt-auto"
                 >
-                  <span>Connect on this</span>
+                  <span>{card.actionLabel}</span>
                   <ArrowRight size={14} />
                 </button>
               </motion.div>
@@ -125,87 +109,79 @@ export const Entrepreneurship: React.FC<EntrepreneurshipProps> = ({ onSelectActi
           ))}
         </div>
 
-        {/* Dedicated Support & Guidance Panel */}
+        {/* Partnership Panel */}
         <motion.div
-          initial={{ opacity: 0, scale: 0.98 }}
-          whileInView={{ opacity: 1, scale: 1 }}
-          viewport={{ once: true, margin: "-60px" }}
+          initial={{ opacity: 0, y: 16 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: '-60px' }}
           transition={{ duration: 0.6 }}
           className="guidance-cta-banner"
         >
-          <div className="row g-5 align-items-center">
-            <div className="col-lg-7">
-              <span className="section-label mb-3">// Collaborative Growth</span>
+          <div className="row g-4 g-lg-5 align-items-center">
+            <div className="col-12 col-lg-7">
+              <span className="section-label mb-3">// Strategic Partnerships</span>
               <h3 className="h3 fw-bold mb-3" style={{ color: 'var(--text-primary)' }}>
-                Have Advice, an Idea, or an Opportunity?
+                Where Vyraxon Partners Best
               </h3>
               <p className="mb-4" style={{ fontSize: '1rem', lineHeight: '1.7' }}>
-                I am actively seeking practical guidance, problem discovery discussions, and opportunities to build alongside experienced minds. I welcome your input across:
+                We collaborate with founders, enterprises, research groups, and investors across these areas:
               </p>
 
-              <div className="row g-2 mb-4">
-                {mentorshipTopics.map((topic, idx) => (
-                  <div key={idx} className="col-sm-6">
+              <div className="row g-2 mb-3">
+                {partnershipTopics.map((topic, idx) => (
+                  <div key={idx} className="col-12 col-sm-6">
                     <div className="d-flex align-items-start gap-2">
-                      <CheckCircle size={16} className="mt-1 flex-shrink-0" style={{ color: 'var(--accent-cyan)' }} />
-                      <span className="small text-secondary">{topic}</span>
+                      <CheckCircle size={16} className="mt-1 flex-shrink-0" style={{ color: 'var(--accent-cyan-bright)' }} />
+                      <span className="small" style={{ color: 'var(--text-secondary)' }}>{topic}</span>
                     </div>
                   </div>
                 ))}
               </div>
             </div>
 
-            {/* Quick Action Category Triggers */}
-            <div className="col-lg-5">
-              <div
-                className="p-4 rounded-4"
-                style={{
-                  background: 'var(--bg-glass)',
-                  border: '1px solid var(--border-medium)',
-                  backdropFilter: 'blur(16px)',
-                }}
-              >
+            <div className="col-12 col-lg-5">
+              <div className="partner-action-panel">
                 <div className="d-flex align-items-center gap-2 mb-3">
-                  <MessageCircle size={18} style={{ color: 'var(--accent-cyan)' }} />
-                  <span className="font-monospace small fw-bold text-uppercase" style={{ color: 'var(--text-primary)' }}>
+                  <MessageCircle size={18} style={{ color: 'var(--accent-cyan-bright)' }} />
+                  <span className="mini-label" style={{ color: 'var(--text-primary)' }}>
                     Start a Direct Conversation
                   </span>
                 </div>
-                <p className="small mb-3" style={{ color: '#e2e8f0' }}>
-                  Select a category to jump directly to the contact form with that topic pre-selected:
+                <p className="small mb-3" style={{ color: 'var(--text-secondary)' }}>
+                  Choose a topic to jump to the contact form with that inquiry pre-selected:
                 </p>
 
                 <div className="d-flex flex-column gap-2">
                   <button
                     type="button"
-                    onClick={() => handleActionClick('Startup Mentorship')}
-                    className="btn-futuristic btn-futuristic-secondary text-start justify-content-between py-2"
+                    onClick={() => handleActionClick('Build an AI / SaaS Product with Vyraxon')}
+                    className="btn-futuristic btn-futuristic-secondary text-start justify-content-between w-100"
                   >
-                    <span>Offer Mentorship</span>
+                    <span>Build with Vyraxon</span>
                     <ArrowRight size={15} />
                   </button>
                   <button
                     type="button"
-                    onClick={() => handleActionClick('Startup Idea or Feedback')}
-                    className="btn-futuristic btn-futuristic-secondary text-start justify-content-between py-2"
+                    onClick={() => handleActionClick('Enterprise Collaboration / Partnership')}
+                    className="btn-futuristic btn-futuristic-secondary text-start justify-content-between w-100"
                   >
-                    <span>Share Startup Advice</span>
+                    <span>Enterprise Collaboration</span>
                     <ArrowRight size={15} />
                   </button>
                   <button
                     type="button"
-                    onClick={() => handleActionClick('Startup Idea or Feedback')}
-                    className="btn-futuristic btn-futuristic-secondary text-start justify-content-between py-2"
+                    onClick={() => handleActionClick('Investment & Startup Inquiry')}
+                    className="btn-futuristic btn-futuristic-secondary text-start justify-content-between w-100"
                   >
-                    <span>Discuss an Idea</span>
+                    <span>Investment &amp; Startup Inquiry</span>
                     <ArrowRight size={15} />
                   </button>
                   <button
                     type="button"
-                    onClick={() => handleActionClick('Collaboration')}
-                    className="btn-futuristic btn-futuristic-secondary text-start justify-content-between py-2"
+                    onClick={() => handleActionClick('General Tech Consultation')}
+                    className="btn-futuristic btn-futuristic-secondary text-start justify-content-between w-100"
                   >
-                    <span>Explore Collaboration</span>
+                    <span>General Tech Consultation</span>
                     <ArrowRight size={15} />
                   </button>
                 </div>
